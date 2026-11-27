@@ -350,7 +350,7 @@
     <div class="stat" data-type="incollection" role="button" tabindex="0"><span class="stat-n" id="stat-chapters">—</span><span class="stat-label">Book Chapter</span></div>
     <div class="stat" data-type="book" role="button" tabindex="0"><span class="stat-n" id="stat-books">—</span><span class="stat-label">Books/Proc.</span></div>
     <div class="stat" data-type="misc" role="button" tabindex="0"><span class="stat-n" id="stat-preprints">—</span><span class="stat-label">Preprints</span></div>
-    <div class="stat" data-type="techreport" role="button" tabindex="0"><span class="stat-n" id="stat-techreports">—</span><span class="stat-label">Misc./TechRep.</span></div>
+    <div class="stat" data-type="techreport" role="button" tabindex="0"><span class="stat-n" id="stat-techreports">—</span><span class="stat-label">Reports &amp; Software</span></div>
     <div class="stat" data-type="thesis" role="button" tabindex="0"><span class="stat-n" id="stat-theses">—</span><span class="stat-label">Theses</span></div>
     <div class="stat"><span class="stat-n" id="stat-years">—</span><span class="stat-label">Years Active</span></div>
   </div>
@@ -554,7 +554,7 @@ function parseBib(raw) {
     if (entry.title && entry.year) {
       // Reclassify @unpublished (and typo @unblished) as techreport — matches server bib convention
       if (['unpublished','unblished'].includes(entry.type)) entry.type = 'techreport';
-      // Reclassify @software as techreport (Misc./TechRep.) — Software category retired
+      // Reclassify @software into the techreport bucket, labelled "Reports & Software"
       if (entry.type === 'software') entry.type = 'techreport';
       // Reclassify non-standard types: @SEKI Report{ and @Research Report{ truncate to first word
       if (['seki','research'].includes(entry.type)) entry.type = 'techreport';
@@ -583,7 +583,7 @@ function typeLabel(t) {
   return {article:'Journal',inproceedings:'Conf./WS',incollection:'Book Ch.',
     book:'Book',proceedings:'Proceedings',phdthesis:'PhD Thesis',
     mastersthesis:'MSc Thesis',habilitation:'Habilitation',
-    misc:'Preprint',techreport:'Misc./TechRep.'}[t]
+    misc:'Preprint',techreport:'Reports & Software'}[t]
     || (t ? t[0].toUpperCase()+t.slice(1) : 'Other');
 }
 
