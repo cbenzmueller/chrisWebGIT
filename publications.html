@@ -645,7 +645,18 @@ function render() {
       [p.key,p.title,p.author,p.editor,p.journal,p.booktitle].some(f => f && f.toLowerCase().includes(q))
     );
   }
-  pubs.sort((a,b) => sortAsc ? +a.year - +b.year : +b.year - +a.year);
+  // Year first; within a year by kind, in the order of the stats row, and then
+  // by the number in the citation key, so the most recent entry of a kind leads.
+  const TYPE_RANK = {article:1, inproceedings:2, incollection:3, book:4, proceedings:4,
+                     misc:5, techreport:6, phdthesis:7, mastersthesis:7, habilitation:7};
+  const keyNum = k => { const m = /^[A-Za-z]+(\d+)/.exec(k || ''); return m ? +m[1] : 0; };
+  pubs.sort((a,b) => {
+    const dYear = sortAsc ? +a.year - +b.year : +b.year - +a.year;
+    if (dYear) return dYear;
+    const dType = (TYPE_RANK[a.type] || 9) - (TYPE_RANK[b.type] || 9);
+    if (dType) return dType;
+    return keyNum(b.key) - keyNum(a.key);
+  });
 
   const main = document.getElementById('main');
   if (!pubs.length) {
