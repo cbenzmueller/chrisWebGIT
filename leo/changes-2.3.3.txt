@@ -1,0 +1,66 @@
+LEO-II v2.3.3 -- what is new (December 2026)
+
+How a problem is read.  Running 2.3.2 on BIO002+1, Geoff Sutcliffe got a
+syntax error at the token "include": the BIO ontology has a constant of that
+name, and the lexer made a keyword of the word wherever it stood.  The same
+held for "lambda", "fof", "cnf", "thf", "hof" and "qmf"; 60 problems of TPTP
+v9.3.1 could not be read for it, 6 in BIO, 50 in GEO and 4 in NLP.  These are
+keywords only where an annotated formula begins, and words anywhere else.
+
+Looking for more of the kind, every problem of TPTP v9.3.1 was read by this
+parser and the parser was tried on small problems written for the purpose.
+What that found, and what is changed:
+
+  * A formula with the role "definition" or "corollary" was read and then
+    left out of the problem, which is built from axioms, hypotheses, lemmas
+    and assumptions.  From fof(d,definition, r <=> p) and fof(a,axiom, p) the
+    conjecture r was answered CounterSatisfiable.  612 FOF and CNF problems
+    state definitions this way, 522 of them theorems.  Such a formula is now
+    an axiom.  A THF definition "c = t" is unfolded as before; one of another
+    form was left out too and is an axiom now.  The role "theorem" is still
+    read as a conjecture, as LEO-II's own problems write it.
+  * 'a' and a were two constants, so p('a') |- p(a) was CounterSatisfiable.
+    A quoted lower word is the word.
+  * A defined word the lexer has no rule for, $less or $sum, lost its dollar
+    and became the problem's own less or sum: less(a,b) |- $less(a,b) was
+    answered Theorem.  LEO-II interprets none of these words, and a problem
+    that uses one is Inappropriate.
+  * A character that begins no token was skipped.  It is a syntax error.
+  * include('Axioms/SYN000+0.ax',[ia1,ia3]) included the whole file.  Only
+    the formulae named are included.
+  * A file that could not be included was reported and the problem read as
+    far as it had been written, so a problem whose axioms were not found was
+    answered as if it had none.  The run ends in an error.
+  * An include statement was recognised only at the start of a line and
+    without white space.
+  * Polymorphic and dependently typed THF, the binders @+ and @-, and a
+    problem with a logic specification ended in a syntax error, which says
+    that the problem is malformed.  They are Inappropriate: 1215 problems.
+  * p(tff(a)) was Inappropriate: "tff", "tcf" and "tpi" name a language only
+    where an annotated formula begins.
+
+Outside these cases nothing is read differently.  What 2.3.2 with the keyword
+fix and what 2.3.3 make of each of 26980 problems of TPTP v9.3.1 was compared
+formula by formula and symbol by symbol: 25151 are read identically, 612 are
+the problems with a definition or a selective include, and 1217 change their
+answer to Inappropriate, 1215 from a syntax error and 2, with $less and
+$lesseq, from an error in the translation.  No problem that was read is now
+a syntax error.
+
+The search is as it was.  Of 420 problems the changes do not touch, 200 THF,
+130 FOF and 90 CNF drawn at random, 2.3.2 and 2.3.3 answer 415 alike at five
+seconds, and the 195 both solve take 66.8 and 67.2 seconds in all.  Two CSR
+problems change between Unknown and Timeout, one in each direction, and
+three, NUN106^1, NUN116^1 and NUN127^1, are answered by neither: on these
+both versions run past the limit and have to be stopped from outside.  Of
+120 problems with definitions, at ten seconds, 2.3.3 proves 13 that 2.3.2
+did not and no longer proves 6 that 2.3.2 proved without the definitions it
+had left out; no answer contradicts the status TPTP records.  The 60
+problems with a keyword for a constant are read; none is solved in ten
+seconds.
+
+Not changed: a symbol used with two arities, or as a function and as a
+predicate, is still an error (no TPTP problem does it); rationals are not
+read; reading the largest problems is slow, ten of them taking over two
+minutes before the search begins; and the time limit is not kept on every
+problem, as above and on BIO002+1, where "-t 30" ran 65 seconds.
