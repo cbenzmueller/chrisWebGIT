@@ -353,9 +353,9 @@
     <div class="stat" data-type="inproceedings" role="button" tabindex="0"><span class="stat-n" id="stat-conf">—</span><span class="stat-label">Conf./WS</span></div>
     <div class="stat" data-type="incollection" role="button" tabindex="0"><span class="stat-n" id="stat-chapters">—</span><span class="stat-label">Book Chapter</span></div>
     <div class="stat" data-type="book" role="button" tabindex="0"><span class="stat-n" id="stat-books">—</span><span class="stat-label">Books/Proc.</span></div>
-    <div class="stat" data-type="misc" role="button" tabindex="0"><span class="stat-n" id="stat-preprints">—</span><span class="stat-label">Preprints</span></div>
     <div class="stat" data-type="techreport" role="button" tabindex="0"><span class="stat-n" id="stat-techreports">—</span><span class="stat-label">Reports</span></div>
     <div class="stat" data-type="data" role="button" tabindex="0"><span class="stat-n" id="stat-data">—</span><span class="stat-label">Data &amp; Artefacts</span></div>
+    <div class="stat" data-type="misc" role="button" tabindex="0"><span class="stat-n" id="stat-preprints">—</span><span class="stat-label">Preprints</span></div>
     <div class="stat" data-type="thesis" role="button" tabindex="0"><span class="stat-n" id="stat-theses">—</span><span class="stat-label">Theses</span></div>
     <div class="stat"><span class="stat-n" id="stat-years">—</span><span class="stat-label">Years Active</span></div>
   </div>
@@ -656,7 +656,7 @@ function render() {
   // Year first; within a year by kind, in the order of the stats row, and then
   // by the number in the citation key, so the most recent entry of a kind leads.
   const TYPE_RANK = {article:1, inproceedings:2, incollection:3, book:4, proceedings:4,
-                     misc:5, techreport:6, data:7, phdthesis:8, mastersthesis:8, habilitation:8};
+                     techreport:5, data:6, misc:7, phdthesis:8, mastersthesis:8, habilitation:8};
   const keyNum = k => { const m = /^[A-Za-z]+(\d+)/.exec(k || ''); return m ? +m[1] : 0; };
   pubs.sort((a,b) => {
     const dYear = sortAsc ? +a.year - +b.year : +b.year - +a.year;
