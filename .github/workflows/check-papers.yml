@@ -1,0 +1,16 @@
+# Checks that every PDF linked from papers/chris.bib exists and matches its entry.
+# See _tools/check_papers.py; intended exceptions go to _tools/check_papers_allow.txt.
+name: check paper links
+on:
+  push:
+    paths: ['papers/**', '_tools/**', '.github/workflows/check-papers.yml']
+  pull_request:
+    paths: ['papers/**', '_tools/**']
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      - run: python3 _tools/check_papers.py

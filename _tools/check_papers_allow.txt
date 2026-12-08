@@ -1,0 +1,12 @@
+# Entries whose linked PDF is correct although the automatic title check fails.
+# One key per line, followed by the reason. Checked by hand (OCR where needed) on 2026-12-08.
+C42   links the whole Handbook of the 1st World Congress on Logic and Religion (2015), which contains the abstract
+C43   links the whole Handbook of the 1st World Congress on Logic and Religion (2015), which contains the abstract
+B1    title printed as "Proof Development with ΩMEGA: The Irrationality of √2"
+C12   title printed as "Proof Development with Ωmega: √2 is Irrational"
+J17   title printed with "Organization" and "Ωmega"
+J2    title printed as "LΩUI: Lovely Ωmega User Interface"
+R12   title printed as "System Description: Ω-ANTS for Interactive ATP"
+R17   SEKI report whose cover reads "Irrationality of √2" (case study in Ωmega)
+R3    the proposal is in German: "Vorschlag eines Dissertationsthemas" (1995)
+R39   SEKI report SR-2006-01; the title loses its ligatures in the text layer ("Impredi ative Logi s")

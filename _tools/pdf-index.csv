@@ -1,0 +1,198 @@
+key,file,pages,title_match,title
+B1,B1.pdf,44,0.67,Proof Development in OMEGA: The Irrationality of Square Root of 2
+B2,B2.pdf,20,1.00,Bridging Theorem Proving and Mathematical Knowledge Retrieval
+B3,B3.pdf,15,1.00,OMEGA
+B4,B6.pdf,88,1.00,The curious inference of Boolos in MIZAR and OMEGA
+B5,B7.pdf,14,1.00,Natural Language Dialog with a Tutor System for Mathematical Proofs
+B6,B8.pdf,17,1.00,Cut Elimination with Xi-Functionality
+B7,B9.pdf,21,1.00,Exploring Properties of Normal Multimodal Logics in Simple Type Theory with LEO-II
+B9,B10.pdf,31,0.86,OMEGA: Resource-Adaptive Processes in an Automated Reasoning Systems
+B10,B11.pdf,23,1.00,Resource-Bounded Modelling and Analysis of Human-Level Interactive Proofs
+B11,B12.pdf,12,1.00,Verifying the Modal Logic Cube is an Easy Task (for Higher-Order Automated Reasoners)
+B13,B5.pdf,46,1.00,Automation of Higher-Order Logic
+B14,B14.pdf,29,1.00,Higher-Order Automated Theorem Provers
+C1,C1.pdf,4,0.75,OMEGA: Towards a mathematical assistant
+C2,C2.pdf,16,1.00,Extensional Higher-Order Resolution
+C3,C3.pdf,5,1.00,LEO -- A Higher-Order Theorem Prover
+C4,C4.pdf,13,1.00,A Blackboard Architecture for Guiding Interactive Proofs
+C5,C5.pdf,15,1.00,Extensional Higher-Order Paramodulation and RUE-Resolution
+C6,C6.pdf,14,1.00,Critical Agents Supporting Interactive Theorem Proving
+C7,C7.pdf,2,1.00,Resource Guided Concurrent Deduction
+C8,C9.pdf,16,0.80,Towards Learning New Methods in Proof Planning
+C9,C8.pdf,16,0.83,OANTS -- Combining Interactive and Automated Theorem Proving
+C10,C10.pdf,16,1.00,Experiments with an Agent-oriented Reasoning system
+C11,C11.pdf,6,1.00,Proof Development with OMEGA
+C12,C12.pdf,21,0.67,Proof Development with OMEGA: Sqrt(2) is irrational
+C13,C13.pdf,2,1.00,Assertion Application in Theorem Proving and Proof Planning
+C14,C14.pdf,4,1.00,An annotated corpus of tutorial dialogs on mathematical theorem proving
+C15,C15.pdf,26,0.75,OMEGA: Computer Supported Mathematics
+C16,C16.pdf,17,1.00,Can a Higher-Order and a First-Order Theorem Prover Cooperate?
+C17,C17.pdf,16,1.00,A Structured Set of Higher-Order Problems
+C18,C18.pdf,7,1.00,Mathematical Domain Reasoning Tasks in Natural Language Tutorial Dialog on Proofs
+C19,C19.pdf,17,1.00,A Generic Modular Data Structure for Proof Attempts Alternating on Ideas and Granularity
+C20,C20.pdf,5,1.00,A corpus of tutorial dialogs on theorem proving; the influence of the presentation of the study-material
+C21,C23.pdf,15,1.00,Cut-Simulation in Impredicative Logics
+C22,C21.pdf,13,1.00,An Agent-based Architecture for Dialogue Systems
+C23,C22.pdf,15,1.00,DiaWOz-II - A Tool for Wizard-of-Oz Experiments in Mathematics
+C24,C24.pdf,5,1.00,Deep Inference for Automated Proof Tutoring?
+C25,C25.pdf,16,1.00,THF0 -- The Core of the TPTP Language for Classical Higher-Order Logic
+C26,C26.pdf,8,1.00,LEO-II - A Cooperative Automatic Theorem Prover for Higher-Order Logic (System Description)
+C27,C27.pdf,12,1.00,Automating Access Control Logic in Simple Type Theory with LEO-II
+C28,C28.pdf,4,1.00,Proof Granularity as an Empirical Problem?
+C29,C29.pdf,15,1.00,Progress in the Development of Automated Theorem Proving for Higher-order Logic
+C30,C30.pdf,3,1.00,Granularity-Adaptive Proof Presentation
+C31,C31.pdf,9,1.00,Presenting Proofs with Adapted Granularity
+C34,C34.pdf,6,1.00,Implementing and Evaluating Provers for First-order Modal Logics
+C35,C35.pdf,6,1.00,A Top-down Approach to Combining Logics
+C36,C36.pdf,1,1.00,HOL based Universal Reasoning
+C37,C37.pdf,8,1.00,Automating Quantified Conditional Logics in HOL
+C38,C38.pdf,9,1.00,HOL based First-order Modal Logic Provers
+C42,2015-handbook-logic-and-religion.pdf,187,0.00,Computer-Assisted Analysis of the Anderson-H\'ajek Ontological Controversy
+C43,2015-handbook-logic-and-religion.pdf,187,0.00,"G\""odel's Ontological Argument Revisited -- Findings from a Computer-supported Analysis (invited)"
+C45,C45.pdf,5,1.00,LeoPARD - A Generic Platform for the Implementation of Higher-Order Reasoners
+C47,C47.pdf,15,1.00,Systematic Verification of the Modal Logic Cube in Isabelle/HOL
+C48,C48.pdf,16,1.00,Proofs and reconstructions
+C49,C49.pdf,3,1.00,Sweet SIXTEEN: Automation via Embedding into Classical Higher-Order Logic
+C50,C50.pdf,8,0.78,Invited Talk: On a (Quite) Universal Theorem Proving Approach and Its Application in Metaphysics
+C51,C51.pdf,10,0.88,There Is No Best Beta-Normalization Strategy for Higher-Order Reasoners
+C53,C53.pdf,6,1.00,Is it Reasonable to Employ Agents in Theorem Proving?
+C54,C54.pdf,9,1.00,Effective Normalization Techniques for HOL
+C57,C57.pdf,8,1.00,Automating Free Logic in Isabelle/HOL
+C63,C63.pdf,1,1.00,The Virtues of Automated Theorem Proving in Metaphysics --- A Case Study: E. J. Lowe's Modal Ontological Argument
+C65,C65.pdf,14,1.00,Automating Emendations of the Ontological Argument in Intensional Higher-Order Modal Logic
+C66,C66.pdf,4,0.92,Recent Successes with a Meta-Logical Approach to Universal Logical Reasoning (Invited Extended Abstract)
+C69,C69.pdf,10,1.00,A Deontic Logic Reasoning Infrastructure
+C71,C71.pdf,17,1.00,A Dyadic Deontic Logic in HOL
+E1,E1.pdf,106,1.00,CALCULEMUS Autumn School 2002: Student Poster Abstracts
+E2,E2.pdf,168,1.00,CALCULEMUS Autumn School 2002: Course Notes (Part I)
+E3,E3.pdf,130,1.00,CALCULEMUS Autumn School 2002: Course Notes (Part II)
+E4,E4.pdf,121,1.00,CALCULEMUS Autumn School 2002: Course Notes (Part III)
+E6,E6.pdf,110,1.00,Computer-Supported Mathematical Theory Development
+J1,J1.pdf,20,1.00,Integrating TPS and OMEGA
+J2,J2.pdf,17,0.60,LOUI: Lovely OMEGA User Interface
+J3,J3.pdf,10,1.00,An Interactive Proof Development Environment $+$ Anticipation = A Mathematical Assistant?
+J4,J4.pdf,12,1.00,Agent based Mathematical Reasoning
+J5,J5.pdf,34,1.00,Comparing Approaches to Resolution based Higher-Order Theorem Proving
+J6,J7.pdf,27,1.00,Automatic Learning of Proof Methods in Proof Planning
+J8,J8.pdf,19,1.00,Assertion-level Proof Representation with Under-Specification
+J9,J9.pdf,21,1.00,Interactive Theorem Proving with Tasks
+J10,J10.pdf,24,1.00,Integrating Proof Assistants as Reasoning and Verification Tools into a Scientific WYSIWYG Editor
+J11,J11.pdf,28,0.90,System Description: A Dialog Manager supporting Tutorial Natural Language Dialogue on Proofs
+J12,J12.pdf,27,1.00,Computer Supported Mathematics with OMEGA
+J13,J13.pdf,7,1.00,Editorial: Towards Computer Aided Mathematics
+J14,J14.pdf,21,0.88,PLATO: A Mediator between Text-Editors and Proof Assistance Systems
+J15,J15.pdf,2,0.89,Preface: Proceedings of the 7th Workshop on User Interfaces for Theorem Provers (UITP 2006)
+J16,J16.pdf,25,1.00,Combined Reasoning by Automated Cooperation
+J17,J17.pdf,25,0.67,"Organisation, Transformation, and Propagation of Mathematical Knowledge in Omega"
+J18,J19.pdf,16,1.00,Proof Step Analysis for Proof Tutoring -- A Learning Approach to Granularity
+J19,J18.pdf,21,1.00,Cut-Simulation and Impredicativity
+J20,J20.pdf,3,0.89,Preface: Proceedings of the 8th Workshop on User Interfaces for Theorem Provers (UITP 2008)
+J21,J21.pdf,13,1.00,Multimodal and Intuitionistic Logics in Simple Type Theory
+J23,J25.pdf,25,1.00,Combining and Automating Classical and Non-Classical Logics in Classical Higher-Order Logic
+J24,J26.pdf,15,1.00,Embedding and Automating Conditional Logics in Classical Higher-Order Logic
+J27,J24.pdf,15,1.00,Sigma: An Integrated Development Environment for Formal Ontology
+J31,J33.pdf,17,1.00,Sweet SIXTEEN: Automation via Embedding into Classical Higher-Order Logic
+J46,J49.pdf,2,0.86,Report on the Second International Joint Conference on Rules and Reasoning
+R2,R2.pdf,64,1.00,HDMS--A und OBSCURE in KORSO--- Die Funktionale Essenz von HDMS--A aus Sicht der algorithmischen Spezifikationsmethode --- TEIL 3: Spezifikation der atomaren Funktionen
+R3,R3.pdf,26,0.00,Proposal for my PhD-Study
+R4,R4.pdf,28,1.00,A Calculus and a System Architecture for Extensional Higher-Order Resolution
+R5,R5.pdf,34,1.00,Model Existence for Higher-Order Logic
+R6,R6.pdf,12,1.00,Henkin Completeness of Higher-Order Resolution
+R7,R7.pdf,55,1.00,An Adaptation of Paramodulation and RUE-Resolution to Higher-Order Logic
+R8,R8.pdf,17,1.00,Forschungsinteressen am Graduiertenkolleg Kognitionswissenschaft
+R10,R10.pdf,27,0.80,Towards Concurrent Resource Guided Deduction
+R11,R11.pdf,139,1.00,Equality and Extensionality in Automated Higher-Order Theorem Proving
+R12,R12.pdf,5,0.50,OANTS for Interactive ATP
+R13,R13.pdf,16,1.00,Towards Learning new Methods in Proof Planning
+R14,R14.pdf,15,1.00,Learning Method Outlines in Proof Planning
+R15,R25.pdf,34,1.00,DIALOG: Tutorieller Dialog mit einem Mathematik Assistenzsystem
+R16,R26.pdf,30,1.00,OMEGA: Ressourcenadaptive Beweisplanung
+R17,R15.pdf,103,0.50,Irrationality of square root of 2 -- A case study in OMEGA
+R18,R16.pdf,34,1.00,Automatic Learning of Proof Methods in Proof Planning
+R20,R18.pdf,75,1.00,Higher Order Semantics and Extensionality
+R21,R19.pdf,115,1.00,Semantic Techniques for Cut-Elimination in Higher Order Logic.
+R22,R20.pdf,17,1.00,An Approach to Assertion Application via Generalized Resolution
+R23,R21.pdf,19,1.00,Towards a Framework to Integrate Proof Search Paradigms
+R24,R22.pdf,54,1.00,The CALCULEMUS Midterm Report
+R25,R23.pdf,47,0.83,"ALONZO: Deduktionsagenten h\""oherer Ordnung f\""ur Mathematische Assistenzsysteme"
+R26,R24.pdf,73,1.00,CALCULEMUS-II: Computer-supported Mathematical Knowledge Evolution
+R27,R27.pdf,37,0.83,ALONZO: Higher-Order Reasoning Agents for Mathematics
+R28,R28.pdf,24,1.00,DIALOG: Tutorial Dialog with an Assistance System for Mathematics
+R29,R29.pdf,23,1.00,OMEGA: Resource-adaptive Proof Planning
+R30,R30.pdf,31,1.00,DIALOG: Natural Language-based Interaction with a Mathematics Assistance System
+R31,R31.pdf,26,1.00,OMEGA: Agent-oriented Proof Planning
+R32,R32.pdf,29,0.89,ALONZO: Higher-Order Reasoning Agents and Semantical Mediation of Mathematical Knowledge
+R33,R33.pdf,22,0.80,VERMATH: Distributed Mathematical Problem Solving
+R34,R34.pdf,14,1.00,Abschlussbericht Projekt HOTEL
+R35,R35.pdf,30,1.00,A Dialogue Manager for the DIALOG Demonstrator
+R36,R36.pdf,59,1.00,The CALCULEMUS Final Report
+R37,R37.pdf,41,1.00,Semantic Techniques for Cut-Elimination in Higher-Order Logics
+R38,R38.pdf,25,1.00,Semantics of Higher-Order Logic
+R39,R39.pdf,22,0.40,Cut-Simulation in Impredicative Logics (extended version)
+R47,R47.pdf,13,1.00,Kooperatives höherstufiges-erststufiges automatisches Beweisen zum Schließen in Ontologien
+R49,R49.pdf,7,1.00,The THFTPTP Project --- An Infrastructure for Typed Higher-order Form Automated Theorem Proving Marie Curie International Incoming Fellowship Grant Agreement PIIF-GA-2008-219982 Project Report --- Implications
+R50,R50.pdf,8,1.00,The THFTPTP Project --- An Infrastructure for Typed Higher-order Form Automated Theorem Proving Marie Curie International Incoming Fellowship Grant Agreement PIIF-GA-2008-219982 Project Report --- Scientific
+R54,2015-CADEinBerlin.pdf,75,1.00,CADE 2015 in Berlin: A Proposal
+R63,R64.pdf,15,1.00,Studies in Computational Metaphysics --- Results of an Interdisciplinary Research Project
+R66,R67.pdf,7,1.00,Computational Hermeneutics: Using Computers for the Logical Analysis of Natural-Language Arguments (Abstract)
+R67,R68.pdf,8,1.00,Computational Hermeneutics: Using Automated Reasoning for the Logical Analysis of Natural-Language Arguments (Abstract)
+R68,R69.pdf,1,0.91,Computational Hermeneutics: Using Automated Reasoning for the Logical Analysis of Natural-Language Arguments (Abstract)
+R69,R58.pdf,2,1.00,Implementation of Dyadic Deontic Logic E in Isabelle/HOL
+R70,R59.pdf,1,1.00,A Faithful Semantic Embedding of the Dyadic Deontic Logic E in HOL
+R71,R71.pdf,6,1.00,Computational Hermeneutics: Using Computers for the Logical Analysis of Natural-Language Arguments
+R72,2019-FMSPh-Proceedings.pdf,45,1.00,"Computational Metaphysics: New Insights on G\""odel's Ontological Argument and Modal Collapse"
+T1,T1.pdf,194,1.00,Eine Fallstudie zur Spezifikation von Systemanforderungen in der Spezifikationssprache OBSCURE
+T2,T2.pdf,180,1.00,Equality and Extensionality in Automated Higher-Order Theorem Proving
+T3,T3.pdf,357,1.00,Cumulative Habilitation Script
+W1,W1.pdf,8,1.00,A Distributed Graphical User Interface for the Interactive Proof System
+W2,W2.pdf,16,1.00,Integrating TPS with OMEGA
+W3,W3.pdf,3,1.00,Towards Fine-Grained Proof Planning with Critical Agents
+W4,W4.pdf,12,1.00,Agent Based Mathematical Reasoning
+W5,W5.pdf,10,1.00,Adaptive Course Generation and Presentation
+W6,W7.pdf,2,1.00,Resource Guided Concurrent Deduction
+W7,W6.pdf,16,1.00,Towards Learning New Methods in Proof Planning
+W8,W8.pdf,2,1.00,Learning proof methods in proof planning
+W9,W9.pdf,2,1.00,Proof transformation and expansion with a parameterisable inference machine.
+W10,W10.pdf,2,1.00,An Agent Based Approach to Reasoning
+W11,W11.pdf,15,1.00,An Agent-oriented Approach to Reasoning
+W12,W12.pdf,14,1.00,Proof Planning: A Fresh Start?
+W13,W13.pdf,13,1.00,A Lost Proof
+W14,W14.pdf,7,1.00,Distributed Assertion Retrieval
+W15,W15.pdf,2,1.00,Agent-based Theorem Proving
+W16,W16.pdf,9,1.00,Agent-based Proof Search with Indexed Formulas
+W17,W17.pdf,10,1.00,Symbolic Verification of Hybrid Systems supported by Mathematical Services
+W18,W18.pdf,11,1.00,Reasoning Services in the MathWeb-SB for Symbolic Verification of Hybrid Systems
+W20,W19.pdf,2,1.00,Assertion Application in Theorem Proving and Proof Planning
+W21,W20.pdf,11,1.00,Tutorial Dialogs on Mathematical Proofs
+W22,W21.pdf,16,1.00,The CALCULEMUS research training network: A short overview
+W23,W22.pdf,10,1.00,The CALCULEMUS research training network: A short overview
+W24,W23.pdf,11,1.00,A Wizard of Oz Experiment for Tutorial Dialogues in Mathematics
+W25,W24.pdf,20,1.00,Interactive Proof Construction at the Task Level
+W26,W25.pdf,2,1.00,Language Phenomena in Tutorial Dialogs on Mathematical Proofs
+W27,W26.pdf,8,1.00,Towards a Principled Approach to Tutoring Mathematical Proofs
+W28,W27.pdf,5,1.00,OMEGA --- From Proof Planning towards Mathematical Knowledge Management
+W29,W29.pdf,28,1.00,System Description: A Dialog Manager supporting Tutorial Natural Language Dialogue on Proofs
+W30,W30.pdf,24,1.00,Integrating Proof Assistants as Reasoning and Verification Tools into a Scientific WYSIWYG Editor
+W33,W33.pdf,3,1.00,Granularity Judgments in Proof Tutoring
+W34,W34.pdf,5,1.00,Judging Granularity for Automated Mathematics Teaching
+W35,W35.pdf,17,1.00,Term Indexing for the LEO-II Prover
+W36,W36.pdf,2,1.00,The LEO-II Project
+W37,W37.pdf,16,1.00,Progress Report on LEO-II -- An Automatic Theorem Prover for Higher-Order Logic
+W38,W38.pdf,8,1.00,Towards Computer-Assisted Proof Tutoring
+W39,W39.pdf,4,1.00,Evaluation of Systems for Higher-order Logic (ESHOL)
+W40,W41.pdf,16,1.00,Combining Logics in Simple Type Theory
+W41,W42.pdf,6,1.00,Sigma: An Integrated Development Environment for Logical Theory Development
+W42,W43.pdf,2,1.00,Ontology Archaeology: Mining a Decade of Effort on the Suggested Upper Merged Ontology
+W43,W44.pdf,2,1.00,Reasoning with Embedded Formulas and Modalities in SUMO
+W44,W45.pdf,3,1.00,Human-Oriented Proof Techniques are Relevant for Proof Tutoring
+W45,W40.pdf,11,1.00,Progress in Automating Higher-Order Ontology Reasoning
+W46,W46.pdf,2,1.00,Adaptive Assertion-Level Proofs
+W47,W47.pdf,20,1.00,Understanding LEO-II's Proofs
+W48,W48.pdf,6,1.00,Implementing Different Proof Calculi for First-order Modal Logics
+W49,W49.pdf,12,1.00,Automated Consistency Checking of Expressive Ontologies --- Beware of the Wrong Interpretation of Success!
+W50,W50.pdf,2,1.00,"G\""odel's God on the Computer"
+W51,W51.pdf,2,1.00,Cut-free Calculi for Challenge Logics in a Lazy Way
+W53,W53.pdf,1,1.00,The Leo-III Project
+W59,W59.pdf,2,1.00,Implementation of Carmo and Jones Dyadic Deontic Logic in Isabelle/HOL
+W60,W60.pdf,1,0.88,Computational Hermeneutics: Using Computers to Interpret Philosophical Arguments (Abstract)
+W64,W64.pdf,5,1.00,Explicit Normative Reasoning and Machine Ethics
