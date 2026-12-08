@@ -622,7 +622,7 @@ function metaLine(p) {
     if (p.volume) venue += `</span>`;
   } else if (p.booktitle) {
     venue = `<em>${p.booktitle}</em>`;
-    if (p.pages) venue += ` <span class="vol-info">pp. ${p.pages}</span>`;
+    if (p.pages) venue += `, <span class="vol-info">pp. ${p.pages}</span>`;
   } else if (p.type === 'data' && (p.publisher || p.institution || p.howpublished)) {
     // Data & Artefacts (e.g. Zenodo deposits, software) have no journal or booktitle: name the publisher
     venue = `<em>${p.publisher || p.institution || p.howpublished}</em>`;
