@@ -36,6 +36,8 @@
     --other-bg:    rgba(185,28,28,.09);
     --thesis:      #0e7490;
     --thesis-bg:   rgba(14,116,144,.09);
+    --data:        #9d174d;
+    --data-bg:     rgba(157,23,77,.09);
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
@@ -164,6 +166,7 @@
   .pub-row[data-type="proceedings"]  { border-left-color: var(--book); }
   .pub-row[data-type="misc"]         { border-left-color: var(--misc); }
   .pub-row[data-type="techreport"]   { border-left-color: var(--other); }
+  .pub-row[data-type="data"]         { border-left-color: var(--data); }
   .pub-row[data-type="phdthesis"],
   .pub-row[data-type="mastersthesis"],
   .pub-row[data-type="habilitation"] { border-left-color: var(--thesis); }
@@ -184,6 +187,7 @@
   [data-type="proceedings"]   .type-badge { background: var(--book-bg); color: var(--book); }
   [data-type="misc"]          .type-badge { background: var(--misc-bg); color: var(--misc); }
   [data-type="techreport"]    .type-badge { background: var(--other-bg); color: var(--other); }
+  [data-type="data"]          .type-badge { background: var(--data-bg); color: var(--data); }
   [data-type="phdthesis"]     .type-badge,
   [data-type="mastersthesis"] .type-badge,
   [data-type="habilitation"]  .type-badge { background: var(--thesis-bg); color: var(--thesis); }
@@ -350,7 +354,8 @@
     <div class="stat" data-type="incollection" role="button" tabindex="0"><span class="stat-n" id="stat-chapters">—</span><span class="stat-label">Book Chapter</span></div>
     <div class="stat" data-type="book" role="button" tabindex="0"><span class="stat-n" id="stat-books">—</span><span class="stat-label">Books/Proc.</span></div>
     <div class="stat" data-type="misc" role="button" tabindex="0"><span class="stat-n" id="stat-preprints">—</span><span class="stat-label">Preprints</span></div>
-    <div class="stat" data-type="techreport" role="button" tabindex="0"><span class="stat-n" id="stat-techreports">—</span><span class="stat-label">Reports &amp; Software</span></div>
+    <div class="stat" data-type="techreport" role="button" tabindex="0"><span class="stat-n" id="stat-techreports">—</span><span class="stat-label">Reports</span></div>
+    <div class="stat" data-type="data" role="button" tabindex="0"><span class="stat-n" id="stat-data">—</span><span class="stat-label">Data &amp; Artefacts</span></div>
     <div class="stat" data-type="thesis" role="button" tabindex="0"><span class="stat-n" id="stat-theses">—</span><span class="stat-label">Theses</span></div>
     <div class="stat"><span class="stat-n" id="stat-years">—</span><span class="stat-label">Years Active</span></div>
   </div>
@@ -554,8 +559,8 @@ function parseBib(raw) {
     if (entry.title && entry.year) {
       // Reclassify @unpublished (and typo @unblished) as techreport — matches server bib convention
       if (['unpublished','unblished'].includes(entry.type)) entry.type = 'techreport';
-      // Reclassify @software into the techreport bucket, labelled "Reports & Software"
-      if (entry.type === 'software') entry.type = 'techreport';
+      // Software, and anything deposited on Zenodo, goes to the "Data & Artefacts" bucket
+      if (entry.type === 'software') entry.type = 'data';
       // Reclassify non-standard types: @SEKI Report{ and @Research Report{ truncate to first word
       if (['seki','research'].includes(entry.type)) entry.type = 'techreport';
       // Reclassify Seki Reports stored as misc/techreport with seki in publisher/institution
@@ -570,7 +575,8 @@ function parseBib(raw) {
           .some(f => f && /habilitation/i.test(f));
         if (habilfields) entry.type = 'habilitation';
       }
-      entry._raw = sanitizeBib(entry.type, key, rest);
+      if ([entry.publisher, entry.doi, entry.url].some(f => f && /zenodo/i.test(f))) entry.type = 'data';
+      entry._raw = sanitizeBib(entry.type === 'data' ? _bibtype : entry.type, key, rest); // a displayed @data would not be valid BibTeX
       entry._topics = classifyTopics(entry);
       entries.push(entry);
     }
@@ -583,7 +589,7 @@ function typeLabel(t) {
   return {article:'Journal',inproceedings:'Conf./WS',incollection:'Book Ch.',
     book:'Book',proceedings:'Proceedings',phdthesis:'PhD Thesis',
     mastersthesis:'MSc Thesis',habilitation:'Habilitation',
-    misc:'Preprint',techreport:'Reports & Software'}[t]
+    misc:'Preprint',techreport:'Report',data:'Data & Artefact'}[t]
     || (t ? t[0].toUpperCase()+t.slice(1) : 'Other');
 }
 
@@ -648,7 +654,7 @@ function render() {
   // Year first; within a year by kind, in the order of the stats row, and then
   // by the number in the citation key, so the most recent entry of a kind leads.
   const TYPE_RANK = {article:1, inproceedings:2, incollection:3, book:4, proceedings:4,
-                     misc:5, techreport:6, phdthesis:7, mastersthesis:7, habilitation:7};
+                     misc:5, techreport:6, data:7, phdthesis:8, mastersthesis:8, habilitation:8};
   const keyNum = k => { const m = /^[A-Za-z]+(\d+)/.exec(k || ''); return m ? +m[1] : 0; };
   pubs.sort((a,b) => {
     const dYear = sortAsc ? +a.year - +b.year : +b.year - +a.year;
@@ -742,6 +748,7 @@ function updateStats() {
   document.getElementById('stat-books').textContent    = allPubs.filter(p=>['book','proceedings'].includes(p.type)).length;
   document.getElementById('stat-preprints').textContent= allPubs.filter(p=>p.type==='misc').length;
   document.getElementById('stat-techreports').textContent= allPubs.filter(p=>p.type==='techreport').length;
+  document.getElementById('stat-data').textContent     = allPubs.filter(p=>p.type==='data').length;
   document.getElementById('stat-theses').textContent   = allPubs.filter(p=>['phdthesis','mastersthesis','habilitation'].includes(p.type)).length;
 }
 
