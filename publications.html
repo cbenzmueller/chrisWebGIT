@@ -628,6 +628,13 @@ function metaLine(p) {
     venue = `<em>${p.publisher || p.institution || p.howpublished}</em>`;
   }
 
+  // Preprints, reports etc. have no journal/booktitle to hang the pages on: show the length
+  if (!p.journal && !p.booktitle && p.pages && !/\bpages\b/i.test(p.note || '')) {
+    const len = /^(?:1\s*[–-]+\s*)?(\d+)$/.exec(p.pages);
+    const pg = len ? `${len[1]} page${len[1] === '1' ? '' : 's'}` : `pp. ${p.pages}`;
+    venue = venue ? `${venue}, <span class="vol-info">${pg}</span>` : `<span class="vol-info">${pg}</span>`;
+  }
+
   const parts = [authors, venue].filter(Boolean);
   if (p.note) parts.push(`<span class="vol-info">${p.note}</span>`);
   return parts.join(' · ');
