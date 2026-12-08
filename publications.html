@@ -559,7 +559,8 @@ function parseBib(raw) {
     if (entry.title && entry.year) {
       // Reclassify @unpublished (and typo @unblished) as techreport — matches server bib convention
       if (['unpublished','unblished'].includes(entry.type)) entry.type = 'techreport';
-      // Software, and anything deposited on Zenodo, goes to the "Data & Artefacts" bucket
+      // Software, data publications (AFP entries, Data in Brief, ... marked "(data publication)" in chris.bib)
+      // and Zenodo deposits go to the "Data & Artefacts" bucket
       if (entry.type === 'software') entry.type = 'data';
       // Reclassify non-standard types: @SEKI Report{ and @Research Report{ truncate to first word
       if (['seki','research'].includes(entry.type)) entry.type = 'techreport';
@@ -575,7 +576,8 @@ function parseBib(raw) {
           .some(f => f && /habilitation/i.test(f));
         if (habilfields) entry.type = 'habilitation';
       }
-      if ([entry.publisher, entry.doi, entry.url].some(f => f && /zenodo/i.test(f))) entry.type = 'data';
+      if ([entry.journal, entry.publisher, entry.howpublished, entry.doi, entry.url]
+            .some(f => f && /zenodo|data publication/i.test(f))) entry.type = 'data';
       entry._raw = sanitizeBib(entry.type === 'data' ? _bibtype : entry.type, key, rest); // a displayed @data would not be valid BibTeX
       entry._topics = classifyTopics(entry);
       entries.push(entry);
