@@ -1,0 +1,59 @@
+LEO-II v2.3.5 -- what is new (December 2026)
+
+Soundness.  The existential quantifier written as a constant, ?? @ ^[X:t] : s,
+was not typed as the binder form ? [X:t] : s is: the term index built a typed
+copy of the definition of ? but not of ??, and the bound variable kept the type
+variable 'A.  An atom with that variable in another than its first argument
+then did not unify with its instances, saturation ended without the empty
+clause, and LEO-II answered CounterSatisfiable on theorems such as
+  ? [U1:$i] : (?? @ ^[U2:$i] : p U1 U2) => ? [U1:$i,U2:$i] : p U1 U2.
+2.3.4 and earlier versions answer CounterSatisfiable on the four problems in
+test/quantifier_constants/, and on 10 valid formulas of the extensional
+unification problems of the HOUL benchmark (formulas built to check their
+solutions); 2.3.5 proves them.
+
+Pre-unification.  Four changes, found with the HOUL benchmark of higher-order
+unification problems:
+
+  * No projection onto an argument whose head is a Skolem constant introduced
+    by functional extensionality (it stands for a bound variable) when that
+    head is not the rigid head: such a branch cannot succeed.  Projections
+    onto ordinary constants are kept, since with extensionality a clash is a
+    constraint and not a failure.  Not at type $o, and not at the depth bound.
+  * A pattern step: a pair whose flexible side is a variable applied to
+    distinct such Skolem terms is solved by its most general unifier (Miller),
+    without branching and without a step towards the depth bound; for
+    flex-flex pairs between patterns as well.  Not at type $o, where the
+    search also finds solutions modulo Boolean extensionality.
+  * The substitution was printed into a string at every step even with the
+    trace off, at a cost cubic in the problem size; it is printed only when
+    the trace is asked for.  The tables of bound variables in the term index
+    are merged in linear time.
+  * The rigid-flex exchange of 2.3.4 is no longer applied to a literal made by
+    decomposition or functional extensionality at type $o; such a literal goes
+    to Boolean extensionality, as in 2.3.3.  With the exchange there, LEO-II
+    lost GoedelVariantHOML3poss/PosIncl of the Goedel-Scott problems at 60 s.
+
+On the 508 problems of the HOUL benchmark (limit 200) pre-unification finds
+unifiers for 264 problems where 2.3.4 finds 185 (default settings), with every
+unifier checked and no problem lost; the median search time falls from 1.9 to
+0.7 ms.  Large problems: the family of nested binders is solved up to n = 256
+(2.3.4: no answer at n = 16); a chain of 2048 equations needs 11 GB instead of
+41 GB.
+
+On the 4875 higher-order problems of TPTP v9.3.1 (E 3.2.5, 60 s each) 2.3.5
+proves 2089 theorems where 2.3.4 proves 2083, loses none, and answers Theorem
+on none of the 477 non-theorems; on a sample of 600 first-order problems 228
+against 226.  On the 339 Goedel-Scott problems of the IJCAI 2027 study 2.3.5
+proves 235 at 60 s, the same set as 2.3.2, and 229 at 10 s; on the 432 hard
+problems of the Deo-SMT benchmark it decides the same 257 as 2.3.4, with no
+conflict.
+
+Known limitations.  GoedelVariantHOML3/Monotheism needs about 19 s (2.3.2 and
+2.3.3: 9.4 s); restoring the exchange of 2.3.4 at $o would bring it below 10 s
+but bring back wrong failures of pre-unification.  On six extensional
+unification problems from the literature (b99_edec_final_constraints, and with
+--initial touched b99_edec_c14_projection, b99_edec_c15_imitation,
+b99_para_prime_four_solutions and sb21_cantor_eqfac) pre-unification now
+returns a constraint instead of the unifier that 2.3.4 found; no answer is
+wrong.
