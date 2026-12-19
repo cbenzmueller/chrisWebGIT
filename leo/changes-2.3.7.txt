@@ -1,0 +1,40 @@
+LEO-II v2.3.7 -- what is new (December 2026)
+
+This release also contains the changes of v2.3.6, which was not published
+here separately.
+
+Reading of FOF and CNF input (v2.3.7).  LEO-II is a prover for THF0.  It
+also reads FOF and CNF input, but problems in these formats are outside its
+intended scope.  Two defects in the reading of FOF and CNF input files are
+corrected; THF input is not affected.  Reported by Geoff Sutcliffe: on the
+TPTP parser test problems SYN000+2 and SYN000-2 (status Satisfiable) LEO-II
+answered Theorem.
+
+  * Role "theorem".  In TPTP a formula with role theorem is assumed like an
+    axiom.  LEO-II read it as a conjecture.  It is now read as an axiom.
+    This changes the meaning of LEO-II's own older problem format, in which
+    the goal was written with role theorem: such files must now use role
+    conjecture.
+  * Annotations.  In fof, cnf and qmf formulas, a number or a symbol that
+    first occurs in the annotations (for example $fof(q) in the useful-info
+    field) could take the place of the formula itself.  The formula is now
+    stored before its annotations are read.
+
+test/parser_roles/check.sh runs nine small test problems for both defects.
+On the 17 SYN000 problems and on 600 problems of TPTP v9.3.1 with known
+status (240 FOF, 160 CNF, 200 TH0, 30 s each) the only answers that differ
+from v2.3.6 are SYN000+2 and SYN000-2, now Satisfiable.
+
+Pre-unification: the occurs check (v2.3.6).  When a variable X was to be
+bound to a term t, the branch was given up as soon as X occurred anywhere in
+t.  That is right only where the occurrence is rigid; below a variable head,
+or inside the Skolem terms introduced by functional extensionality, a
+substitution can remove the occurrence.  Example: X = ^[A,B]: X @ B @ A has
+the unifier X := ^[A,B]: H, which LEO-II did not find.  The bind case now
+fails only on a rigid occurrence; otherwise an argument of a variable head in
+which X occurs rigidly is pruned, or the pair is postponed.  One restriction
+of the search (no imitation of an extensionality Skolem constant by a
+variable that heads a rigid subterm of its arguments) is supported by
+measurements, not by a proof.  See CHANGES in the archive for details and
+measurements.  Known limitation: a rigid occurrence at type $o (X = X & q) or
+an eta-expanded one (X = f @ (^[Z]: X @ Z)) is not recognised as such.
